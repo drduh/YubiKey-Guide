@@ -187,6 +187,7 @@
                 pgpdump
                 parted
                 cryptsetup
+                e2fsprogs
 
                 # Yubico's official tools
                 yubikey-manager
