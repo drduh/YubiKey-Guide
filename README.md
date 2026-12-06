@@ -2255,6 +2255,7 @@ General YubiKey or GnuPG issue | Remove and reinsert the YubiKey, or restart `gp
 `General key info..: [none]` in card-status output | Import the public key.
 The public key is lost | Follow [Recovering lost GPG public keys from your YubiKey](https://www.nicksherlock.com/2021/08/recovering-lost-gpg-public-keys-from-your-yubikey/).
 `gpg: decryption failed: secret key not available` | Install GnuPG 2.x. Also verify that the PIN is correct and that the required private Subkey is available on the YubiKey.
+`gpg: KEYTOCARD failed: Invalid time` during `keytocard` | Upgrade to a GnuPG release containing the [T7283 fix](https://dev.gnupg.org/T7283) (backported to the 2.2 and 2.4 branches). If upgrading is unavailable, run `gpg --edit-key "$KEY_FP"` interactively without the `--pinentry-mode loopback` automation, as discussed in [#498](https://github.com/drduh/YubiKey-Guide/issues/498).
 `Yubikey core error: write error` | The YubiKey may be locked. Install and run `yubikey-personalization-gui` to unlock it.
 `Key does not match the card's capability` | Use 2048-bit RSA key sizes.
 `sign_and_send_pubkey: signing failed: agent refused operation` | Verify that `ssh-agent` has been replaced with `gpg-agent`, as described in [Replace agents](#replace-agents).
